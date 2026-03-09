@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>{{ product.name }} - MiniEC</title>
+<style>
+  body { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; background: #0f1111; color: #fff; }
+  nav { background: #131921; padding: 14px 24px; display: flex; align-items: center; border-bottom: 1px solid #222; }
+  .nav-logo { font-weight: 900; font-size: 20px; margin-right: 28px; text-decoration: none; color: #fff; }
+  .nav-logo span { color: #FF9900; }
+  nav a { color: #ccc; text-decoration: none; margin-right: 20px; font-size: 14px; font-weight: 600; transition: color 0.2s; }
+  nav a:hover { color: #FF9900; }
+  .container { max-width: 600px; margin: 0 auto; padding: 16px; }
+  .detail-card {
+    background: #1a1a2e; border-radius: 8px; padding: 30px;
+    border: 1px solid #222; margin-top: 16px;
+  }
+  .detail-img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 8px; margin-bottom: 16px; background: #222; }
+  .detail-noimg { width: 100%; height: 200px; border-radius: 8px; margin-bottom: 16px; background: #222; display: flex; align-items: center; justify-content: center; color: #555; font-size: 14px; }
+  .detail-name { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+  .detail-price { color: #FF9900; font-weight: 700; font-size: 28px; margin-bottom: 16px; }
+  .detail-desc { color: #ccc; font-size: 14px; line-height: 1.8; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #333; }
+  .detail-info { font-size: 13px; color: #888; margin-bottom: 6px; }
+  .btn-buy {
+    display: inline-block; margin-top: 20px; padding: 14px 40px;
+    background: #FF9900; color: #0f1111;
+    text-decoration: none; border-radius: 4px; font-size: 16px; font-weight: 700;
+    width: 100%; box-sizing: border-box; text-align: center;
+  }
+  .btn-buy:hover { background: #e68a00; }
+  .btn-back {
+    display: inline-block; margin-top: 10px; padding: 10px 20px;
+    color: #aaa; text-decoration: none; font-size: 13px;
+  }
+  .btn-back:hover { color: #FF9900; }
+</style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="nav-logo">Mini<span>EC</span></a>
+    <a href="/products">商品一覧</a>
+    {% if session.get("user") %}
+    <a href="/sell">出品する</a>
+    <a href="/mypage">マイページ</a>
+    <a href="/logout">ログアウト（{{ session["user"] }}）</a>
+    {% else %}
+    <a href="/login">ログイン</a>
+    <a href="/register">会員登録</a>
+    {% endif %}
+  </nav>
+  <div class="container">
+    <div class="detail-card">
+      {% if product.image %}
+      <img class="detail-img" src="{{ product.image }}" alt="{{ product.name }}">
+      {% else %}
+      <div class="detail-noimg">No Image</div>
+      {% endif %}
+      <div class="detail-name">{{ product.name }}</div>
+      <div class="detail-price">¥{{ product.price }}</div>
+      <div class="detail-desc">{{ product.description }}</div>
+      <div class="detail-info">出品者: {{ product.seller }}</div>
+      <div class="detail-info">出品日: {{ product.time }}</div>
+      {% if session.get("user") %}
+      <a href="/buy/{{ product.id }}" class="btn-buy">購入する</a>
+      {% else %}
+      <a href="/login" class="btn-buy">ログインして購入</a>
+      {% endif %}
+    </div>
+    <a href="/products" class="btn-back">← 商品一覧に戻る</a>
+  </div>
+</body>
+</html>

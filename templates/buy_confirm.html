@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>購入確認 - MiniEC</title>
+<style>
+  body { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; background: #0f1111; color: #fff; }
+  nav { background: #131921; padding: 14px 24px; display: flex; align-items: center; border-bottom: 1px solid #222; }
+  .nav-logo { font-weight: 900; font-size: 20px; margin-right: 28px; text-decoration: none; color: #fff; }
+  .nav-logo span { color: #FF9900; }
+  nav a { color: #ccc; text-decoration: none; margin-right: 20px; font-size: 14px; font-weight: 600; transition: color 0.2s; }
+  nav a:hover { color: #FF9900; }
+  .container { max-width: 540px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20px; font-weight: 700; margin: 12px 0 16px; }
+  .confirm-card {
+    background: #1a1a2e; border-radius: 8px; padding: 24px;
+    border: 1px solid #222; margin-top: 12px;
+  }
+  .confirm-img { width: 100%; max-height: 200px; object-fit: cover; border-radius: 4px; margin-bottom: 12px; background: #222; }
+  .confirm-name { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .confirm-price { color: #FF9900; font-weight: 700; font-size: 24px; margin-bottom: 16px; }
+  .confirm-seller { font-size: 13px; color: #888; }
+  .btn-confirm {
+    display: block; margin-top: 20px; padding: 14px;
+    background: #FF9900; color: #0f1111; border: none;
+    font-size: 16px; font-weight: 700; border-radius: 4px;
+    cursor: pointer; width: 100%;
+  }
+  .btn-confirm:hover { background: #e68a00; }
+  .btn-back {
+    display: inline-block; margin-top: 10px; padding: 10px 20px;
+    color: #aaa; text-decoration: none; font-size: 13px;
+  }
+  .btn-back:hover { color: #FF9900; }
+</style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="nav-logo">Mini<span>EC</span></a>
+    <a href="/products">商品一覧</a>
+    {% if session.get("user") %}
+    <a href="/sell">出品する</a>
+    <a href="/mypage">マイページ</a>
+    <a href="/logout">ログアウト（{{ session["user"] }}）</a>
+    {% else %}
+    <a href="/login">ログイン</a>
+    <a href="/register">会員登録</a>
+    {% endif %}
+  </nav>
+  <div class="container">
+    <h1>購入確認</h1>
+    <div class="confirm-card">
+      {% if product.image %}
+      <img class="confirm-img" src="{{ product.image }}" alt="{{ product.name }}">
+      {% endif %}
+      <div class="confirm-name">{{ product.name }}</div>
+      <div class="confirm-price">¥{{ product.price }}</div>
+      <div class="confirm-seller">出品者: {{ product.seller }}</div>
+      <form method="POST">
+        <button type="submit" class="btn-confirm">購入を確定する</button>
+      </form>
+    </div>
+    <a href="/product/{{ product.id }}" class="btn-back">← 商品に戻る</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>マイページ - MiniEC</title>
+<style>
+  body { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; background: #0f1111; color: #fff; }
+  nav { background: #131921; padding: 14px 24px; display: flex; align-items: center; border-bottom: 1px solid #222; }
+  .nav-logo { font-weight: 900; font-size: 20px; margin-right: 28px; text-decoration: none; color: #fff; }
+  .nav-logo span { color: #FF9900; }
+  nav a { color: #ccc; text-decoration: none; margin-right: 20px; font-size: 14px; font-weight: 600; transition: color 0.2s; }
+  nav a:hover { color: #FF9900; }
+  .container { max-width: 600px; margin: 0 auto; padding: 16px; }
+
+  .user-card {
+    background: #1a1a2e; border-radius: 8px; padding: 24px;
+    border: 1px solid #222; text-align: center; margin-bottom: 24px;
+  }
+  .icon {
+    width: 70px; height: 70px; border-radius: 50%;
+    background: linear-gradient(135deg, #FF9900, #FF6600);
+    margin: 0 auto 12px; display: flex;
+    align-items: center; justify-content: center;
+    color: #fff; font-size: 32px; font-weight: 700;
+  }
+  .user-name { font-size: 20px; font-weight: 700; }
+  .stats {
+    display: flex; justify-content: center; gap: 40px;
+    margin-top: 16px; padding-top: 16px; border-top: 1px solid #333;
+  }
+  .stats .num { font-weight: 700; font-size: 18px; color: #FF9900; }
+  .stats .label { font-size: 11px; color: #555; margin-top: 2px; }
+
+  h2 { font-size: 17px; font-weight: 700; margin: 24px 0 12px; border-left: 4px solid #FF9900; padding-left: 10px; }
+  .item-card {
+    background: #1a1a2e; border-radius: 8px; padding: 14px 18px;
+    margin-bottom: 8px; border: 1px solid #222;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .item-card a { text-decoration: none; color: inherit; }
+  .item-name { font-weight: 600; font-size: 14px; }
+  .item-price { color: #FF9900; font-weight: 700; font-size: 15px; }
+  .item-time { font-size: 11px; color: #555; margin-top: 2px; }
+  .empty { text-align: center; color: #555; padding: 20px; font-size: 13px; }
+</style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="nav-logo">Mini<span>EC</span></a>
+    <a href="/products">商品一覧</a>
+    {% if session.get("user") %}
+    <a href="/sell">出品する</a>
+    <a href="/mypage">マイページ</a>
+    <a href="/logout">ログアウト（{{ session["user"] }}）</a>
+    {% else %}
+    <a href="/login">ログイン</a>
+    <a href="/register">会員登録</a>
+    {% endif %}
+  </nav>
+  <div class="container">
+    <div class="user-card">
+      <div class="icon">{{ name[0] }}</div>
+      <div class="user-name">{{ name }}</div>
+      <div class="stats">
+        <div><div class="num">{{ my_products|length }}</div><div class="label">出品</div></div>
+        <div><div class="num">{{ my_orders|length }}</div><div class="label">購入</div></div>
+      </div>
+    </div>
+
+    <h2>出品した商品</h2>
+    {% if my_products %}
+      {% for p in my_products %}
+      <div class="item-card">
+        <a href="/product/{{ p.id }}">
+          <div class="item-name">{{ p.name }}</div>
+          <div class="item-time">{{ p.time }}</div>
+        </a>
+        <div class="item-price">¥{{ p.price }}</div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty">まだ出品していません</div>
+    {% endif %}
+
+    <h2>購入履歴</h2>
+    {% if my_orders %}
+      {% for o in my_orders %}
+      <div class="item-card">
+        <div>
+          <div class="item-name">{{ o.product_name }}</div>
+          <div class="item-time">{{ o.time }}</div>
+        </div>
+        <div class="item-price">¥{{ o.price }}</div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty">まだ購入していません</div>
+    {% endif %}
+  </div>
+</body>
+</html>

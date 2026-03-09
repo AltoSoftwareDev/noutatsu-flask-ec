@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>MiniEC</title>
+<style>
+  body { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; background: #0f1111; color: #fff; }
+  nav { background: #131921; padding: 14px 24px; display: flex; align-items: center; border-bottom: 1px solid #222; }
+  .nav-logo { font-weight: 900; font-size: 20px; margin-right: 28px; text-decoration: none; color: #fff; }
+  .nav-logo span { color: #FF9900; }
+  nav a { color: #ccc; text-decoration: none; margin-right: 20px; font-size: 14px; font-weight: 600; transition: color 0.2s; }
+  nav a:hover { color: #FF9900; }
+
+  .hero {
+    text-align: center;
+    padding: 80px 20px 60px;
+  }
+  .hero-logo {
+    font-size: 64px; font-weight: 900; letter-spacing: -2px; color: #fff;
+  }
+  .hero-logo span { color: #FF9900; }
+  .hero-sub {
+    color: #aaa; font-size: 16px; margin-top: 12px; line-height: 1.6;
+  }
+  .hero-buttons {
+    margin-top: 36px; display: flex; justify-content: center; gap: 16px;
+  }
+  .btn-primary {
+    display: inline-block; padding: 14px 40px;
+    background: #FF9900; color: #0f1111;
+    text-decoration: none; border-radius: 4px; font-size: 16px; font-weight: 700;
+  }
+  .btn-primary:hover { background: #e68a00; }
+  .btn-secondary {
+    display: inline-block; padding: 14px 40px;
+    background: transparent; color: #fff; border: 1px solid #333;
+    text-decoration: none; border-radius: 4px; font-size: 16px; font-weight: 700;
+  }
+  .btn-secondary:hover { border-color: #555; background: #1a1a1a; }
+
+  .features {
+    max-width: 720px; margin: 0 auto; padding: 20px 20px 60px;
+    display: flex; gap: 20px;
+  }
+  .feature {
+    flex: 1; background: #1a1a2e; border: 1px solid #222;
+    border-radius: 8px; padding: 24px; text-align: center;
+  }
+  .feature-icon { font-size: 32px; margin-bottom: 12px; }
+  .feature-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+  .feature-desc { color: #777; font-size: 13px; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="nav-logo">Mini<span>EC</span></a>
+    <a href="/products">商品一覧</a>
+    {% if session.get("user") %}
+    <a href="/sell">出品する</a>
+    <a href="/mypage">マイページ</a>
+    <a href="/logout">ログアウト（{{ session["user"] }}）</a>
+    {% else %}
+    <a href="/login">ログイン</a>
+    <a href="/register">会員登録</a>
+    {% endif %}
+  </nav>
+
+  <div class="hero">
+    <div class="hero-logo">Mini<span>EC</span></div>
+    <p class="hero-sub">みんなで売り買いできるミニ EC サイト<br>商品を出品して、お買い物しよう</p>
+    <div class="hero-buttons">
+      {% if session.get("user") %}
+      <a href="/products" class="btn-primary">商品を見る</a>
+      <a href="/sell" class="btn-secondary">出品する</a>
+      {% else %}
+      <a href="/register" class="btn-primary">はじめる</a>
+      <a href="/login" class="btn-secondary">ログイン</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">🛒</div>
+      <div class="feature-title">お買い物</div>
+      <div class="feature-desc">みんなが出品した商品をチェックして購入しよう</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📦</div>
+      <div class="feature-title">出品する</div>
+      <div class="feature-desc">いらなくなった物や手作り品を出品しよう</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">👤</div>
+      <div class="feature-title">マイページ</div>
+      <div class="feature-desc">購入履歴や出品した商品を確認できる</div>
+    </div>
+  </div>
+</body>
+</html>

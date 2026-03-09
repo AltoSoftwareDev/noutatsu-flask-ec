@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>登録完了 - MiniEC</title>
+<style>
+  body { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; background: #0f1111; color: #fff; }
+  nav { background: #131921; padding: 14px 24px; display: flex; align-items: center; border-bottom: 1px solid #222; }
+  .nav-logo { font-weight: 900; font-size: 20px; margin-right: 28px; text-decoration: none; color: #fff; }
+  .nav-logo span { color: #FF9900; }
+  nav a { color: #ccc; text-decoration: none; margin-right: 20px; font-size: 14px; font-weight: 600; transition: color 0.2s; }
+  nav a:hover { color: #FF9900; }
+  .container { max-width: 540px; margin: 0 auto; padding: 40px 16px; text-align: center; }
+  h1 { font-size: 20px; font-weight: 700; color: #FF9900; }
+  p { color: #aaa; font-size: 14px; }
+  .btn {
+    display: inline-block; margin-top: 20px; padding: 12px 30px;
+    background: #FF9900; color: #0f1111;
+    text-decoration: none; border-radius: 4px; font-size: 15px; font-weight: 700;
+  }
+  .btn:hover { background: #e68a00; }
+</style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="nav-logo">Mini<span>EC</span></a>
+    <a href="/products">商品一覧</a>
+    <a href="/login">ログイン</a>
+    <a href="/register">会員登録</a>
+  </nav>
+  <div class="container">
+    <h1>登録完了！</h1>
+    <p>{{ name }} さんのアカウントを作成しました</p>
+    <a href="/login" class="btn">ログインする</a>
+  </div>
+</body>
+</html>

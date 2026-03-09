@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ログイン - MiniEC</title>
+<style>
+  body { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; background: #0f1111; color: #fff; }
+  nav { background: #131921; padding: 14px 24px; display: flex; align-items: center; border-bottom: 1px solid #222; }
+  .nav-logo { font-weight: 900; font-size: 20px; margin-right: 28px; text-decoration: none; color: #fff; }
+  .nav-logo span { color: #FF9900; }
+  nav a { color: #ccc; text-decoration: none; margin-right: 20px; font-size: 14px; font-weight: 600; transition: color 0.2s; }
+  nav a:hover { color: #FF9900; }
+  .container { max-width: 540px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20px; font-weight: 700; margin: 12px 0 16px; }
+  label { display: block; margin-top: 16px; font-weight: 600; font-size: 14px; color: #aaa; }
+  input {
+    width: 100%; padding: 12px; box-sizing: border-box;
+    border: 1px solid #333; border-radius: 8px; font-size: 14px;
+    background: #1a1a2e; color: #fff;
+  }
+  input:focus { border-color: #FF9900; outline: none; }
+  button {
+    background: #FF9900; color: #0f1111; border: none;
+    padding: 12px 30px; margin-top: 20px; font-size: 15px; font-weight: 700;
+    cursor: pointer; border-radius: 4px; width: 100%;
+  }
+  button:hover { background: #e68a00; }
+  .error { color: #FF4444; background: #2a0a0a; padding: 10px; border-radius: 8px; margin-bottom: 10px; border: 1px solid #FF4444; font-size: 13px; }
+  .link { margin-top: 20px; font-size: 13px; color: #aaa; }
+  .link a { color: #FF9900; text-decoration: none; }
+  .link a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="nav-logo">Mini<span>EC</span></a>
+    <a href="/products">商品一覧</a>
+    {% if session.get("user") %}
+    <a href="/sell">出品する</a>
+    <a href="/mypage">マイページ</a>
+    <a href="/logout">ログアウト（{{ session["user"] }}）</a>
+    {% else %}
+    <a href="/login">ログイン</a>
+    <a href="/register">会員登録</a>
+    {% endif %}
+  </nav>
+  <div class="container">
+    <h1>ログイン</h1>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="POST">
+      <label>ニックネーム</label>
+      <input type="text" name="name">
+      <label>パスワード</label>
+      <input type="password" name="password">
+      <button type="submit">ログイン</button>
+    </form>
+    <p class="link">アカウントがない場合は <a href="/register">会員登録</a></p>
+  </div>
+</body>
+</html>

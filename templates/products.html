@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>商品一覧 - MiniEC</title>
+<style>
+  body { margin: 0; font-family: "Helvetica Neue", Arial, sans-serif; background: #0f1111; color: #fff; }
+  nav { background: #131921; padding: 14px 24px; display: flex; align-items: center; border-bottom: 1px solid #222; }
+  .nav-logo { font-weight: 900; font-size: 20px; margin-right: 28px; text-decoration: none; color: #fff; }
+  .nav-logo span { color: #FF9900; }
+  nav a { color: #ccc; text-decoration: none; margin-right: 20px; font-size: 14px; font-weight: 600; transition: color 0.2s; }
+  nav a:hover { color: #FF9900; }
+  .container { max-width: 720px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20px; font-weight: 700; margin: 12px 0 16px; }
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .product-card {
+    background: #1a1a2e; border-radius: 8px; padding: 20px;
+    border: 1px solid #222; transition: border-color 0.2s;
+  }
+  .product-card:hover { border-color: #FF9900; }
+  .product-card a { text-decoration: none; color: inherit; }
+  .product-img { width: 100%; height: 140px; object-fit: cover; border-radius: 4px; margin-bottom: 10px; background: #222; }
+  .product-noimg { width: 100%; height: 140px; border-radius: 4px; margin-bottom: 10px; background: #222; display: flex; align-items: center; justify-content: center; color: #555; font-size: 13px; }
+  .product-name { font-weight: 700; font-size: 15px; color: #fff; margin-bottom: 8px; }
+  .product-price { color: #FF9900; font-weight: 700; font-size: 18px; margin-bottom: 6px; }
+  .product-seller { font-size: 12px; color: #888; }
+  .product-time { font-size: 11px; color: #555; margin-top: 4px; }
+  .empty { text-align: center; color: #555; padding: 40px; }
+</style>
+</head>
+<body>
+  <nav>
+    <a href="/" class="nav-logo">Mini<span>EC</span></a>
+    <a href="/products">商品一覧</a>
+    {% if session.get("user") %}
+    <a href="/sell">出品する</a>
+    <a href="/mypage">マイページ</a>
+    <a href="/logout">ログアウト（{{ session["user"] }}）</a>
+    {% else %}
+    <a href="/login">ログイン</a>
+    <a href="/register">会員登録</a>
+    {% endif %}
+  </nav>
+  <div class="container">
+    <h1>商品一覧</h1>
+    {% if products %}
+    <div class="product-grid">
+      {% for p in products %}
+      <div class="product-card">
+        <a href="/product/{{ p.id }}">
+          {% if p.image %}
+          <img class="product-img" src="{{ p.image }}" alt="{{ p.name }}">
+          {% else %}
+          <div class="product-noimg">No Image</div>
+          {% endif %}
+          <div class="product-price">¥{{ p.price }}</div>
+          <div class="product-name">{{ p.name }}</div>
+          <div class="product-seller">出品者: {{ p.seller }}</div>
+          <div class="product-time">{{ p.time }}</div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+      <div class="empty">まだ商品がありません。最初の商品を出品しよう！</div>
+    {% endif %}
+  </div>
+</body>
+</html>
